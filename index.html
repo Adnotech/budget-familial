@@ -40,7 +40,59 @@ ul{padding-inline-start:20px;margin:6px 0}li{margin:5px 0}
 .p{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:10px 0}
 .mu{color:var(--mu)}
 .auth{max-width:420px;margin:14px auto}.gb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;font-weight:700}.sep{text-align:center;color:var(--mu);margin:14px 0}.err{color:var(--bad);min-height:1.4em;margin:8px 0}.okm{color:var(--ac)}.lnk{background:none;border:0;color:var(--ac);text-decoration:underline;padding:4px}
-</style></head><body><main id="app"></main>
+
+/* ---- mise en page responsive ---- */
+#top,#side,#bnav,#ov{display:none}
+body.app main{max-width:1040px;width:100%;margin:0 auto;padding:16px 16px 96px}
+#shell{display:block}
+.phead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.phead h1{margin:0;font-size:22px}
+.mon{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:6px 10px}
+.mon input{width:auto;padding:6px 8px}
+.fgrid{display:grid;grid-template-columns:1fr;gap:0 14px}
+.plist{display:grid;grid-template-columns:1fr;gap:0 14px}
+.sec{min-width:0}
+body.app #top{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:8;align-items:center;gap:10px;background:var(--sf);border-bottom:1px solid var(--ln);padding:8px 12px}
+#top .tt{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .hb{font-size:20px;padding:4px 12px}
+#top img{border-radius:50%}
+body.app #bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:8;background:var(--sf);border-top:1px solid var(--ln);padding:4px 6px calc(env(safe-area-inset-bottom,0px) + 4px)}
+#bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;padding:6px 2px;border-radius:10px;color:var(--mu)}
+#bnav button span{font-size:20px;line-height:1.2}#bnav button small{font-size:11px;font-weight:700}
+#bnav button.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+body.app #side{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,86vw);background:var(--sf);border-inline-end:1px solid var(--ln);padding:calc(env(safe-area-inset-top,0px) + 16px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);overflow-y:auto;z-index:30;transform:translateX(-105%);transition:transform .22s ease}
+[dir=rtl] body.app #side{transform:translateX(105%)}
+body.sbo #side,[dir=rtl] body.sbo.app #side{transform:none}
+body.app #ov{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+body.sbo #ov{opacity:1;pointer-events:auto}
+.sbrand{display:flex;align-items:center;gap:10px}.sbrand img{border-radius:50%}.sbrand b{font-size:15px;line-height:1.3}
+.ucard{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.um{min-width:0}.um b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.um small{display:block;color:var(--mu);font-size:11px;line-height:1.35;margin-top:2px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi>div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}.kpi>div:first-child,.kpi>div:last-child{grid-column:1/-1}.kpi>div:first-child{text-align:center}
+.kpi small{display:block;color:var(--mu);font-size:11px}.kpi b{font-size:15px}.kpi .neg b{color:var(--bad)}.kpi .pos b{color:var(--ac)}
+.folders{display:flex;flex-direction:column;gap:6px}
+.ni{display:flex;align-items:center;gap:10px;text-align:start;width:100%;padding:11px 12px;font-weight:700;border-radius:10px}
+.ni span{font-size:18px}
+.ni.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}.sfoot .lang{margin:0}.sfoot .lang button{flex:1;padding:6px 4px;font-size:13px}
+.out{width:100%;padding:10px;font-weight:700}
+body.app .rem{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
+@media (min-width:640px){.fgrid,.plist{grid-template-columns:1fr 1fr}.fgrid .fld:only-child{grid-column:1/-1}}
+@media (min-width:900px){
+ body.app #shell{display:flex;align-items:flex-start}
+ body.app #side{position:sticky;top:0;height:100vh;transform:none!important;flex:none;width:280px;z-index:2}
+ body.app main{flex:1;min-width:0;padding:24px 32px 48px}
+ body.app #top,body.app #bnav,body.app #ov{display:none!important}
+ body.app .rem{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+ .g{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1200px){
+ body.app main{padding:28px 40px 56px}
+ .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.dgrid>.full{grid-column:1/-1}
+}
+</style></head><body><header id="top"></header><div id="ov"></div><div id="shell"><aside id="side"></aside><main id="app"></main></div><nav id="bnav"></nav>
 <script>
 let U=null,AM="in",BUSY=false,CHK=true,READY=false,RECOV=false,LU=null,PEND=null;
 const K=["veg","groc","meat","tel","school","cloth","fun","trip","car","sav","savp","debt"];
@@ -196,9 +248,31 @@ const uid=U.id;DB={set:async d=>{const w=await sb.from("budgets").upsert({user_i
 const d=r.data&&r.data.data;if(d&&typeof d.json==="string"&&+d.ts>=(S.ts||0)){adopt(JSON.parse(d.json));S.ts=+d.ts;LP=d.json}}
 catch(e){CS=0;DB=null}
 READY=true;render();push()}
-const acct=()=>U?`<div class="c" style="margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px"><small style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(U.email||"")}</small><button onclick="logout()">${AT[S.lang].lo}</button></div>`:"";
-const _na=nav;nav=()=>acct()+_na();
-const _ra=render;render=()=>{if(!U||!READY||RECOV){authView();return}_ra()};
+/* ===== Mise en page : barre latérale (ordinateur) / tiroir + barre du bas (téléphone) ===== */
+let SBO=false;
+const IC=["📊","✍️","🎯"];
+const wrapF=s=>s.replace(/(<label>[^<]*<\/label>(?:<input[^>]*>|<select[\s\S]*?<\/select>))/g,'<div class="fld">$1</div>');
+const _il=inp;inp=()=>{const h=_il(),d=t(),k=h.indexOf("<h2>"+d.ex+"</h2>"),r=h.indexOf('<div class="rem');if(k<0||r<0)return h;
+const g=s=>{const e=s.indexOf("</h2>")+5;return s.slice(0,e)+'<div class="fgrid">'+wrapF(s.slice(e))+"</div>"};return g(h.slice(0,k))+g(h.slice(k,r))+h.slice(r)};
+const _pl=prj;prj=()=>{const h=_pl(),i=h.indexOf('<p><button class="on" onclick="addP()"');if(i<0)return h;const e=h.indexOf("</p>",i)+4,f=h.slice(0,i),h2=f.indexOf("</h2>")+5;
+return f.slice(0,h2)+'<div class="fgrid">'+wrapF(f.slice(h2))+"</div>"+h.slice(i,e)+'<div class="plist">'+h.slice(e)+"</div>"};
+const _dl=dash;dash=()=>{const h=_dl(),p=h.split(/(?=<h2>)/);let f=0;return'<div class="dgrid">'+p.map(s=>{if(!s.startsWith("<h2>"))return s?`<div class="full">${s}</div>`:"";const c=f++?"":" full";return`<section class="sec${c}">${s}</section>`}).join("")+"</div>"};
+const pageHead=()=>{const d=t();return`<div class="phead"><h1>${IC[S.tab]} ${[d.tb,d.in,d.pj][S.tab]}</h1><div class="mon"><b>📅 ${mn(S.mo)}</b><input type="month" value="${S.mo}" onchange="setMo(this.value)" aria-label="${mn(S.mo)}"></div></div>`};
+nav=()=>pageHead();
+function go(i){S.tab=i;SBO=false;render();scrollTo(0,0)}
+function sbToggle(o){SBO=o===undefined?!SBO:o;document.body.classList.toggle("sbo",SBO)}
+function chrome(){const d=t(),L=AT[S.lang],em=(U&&U.email)||"",ini=(em[0]||"?").toUpperCase(),i=I(),e=E(),r=R();
+const items=[d.tb,d.in,d.pj].map((x,j)=>`<button class="ni${S.tab===j?" on":""}" onclick="go(${j})"><span aria-hidden="true">${IC[j]}</span> ${x}</button>`).join("");
+$("#side").innerHTML=`<div class="sbrand"><img src="icons/icon-192.png" alt="" width="44" height="44"><b>${d.t}</b></div>
+<div class="ucard"><div class="av" aria-hidden="true">${esc(ini)}</div><div class="um"><b title="${esc(em)}">${esc(em)}</b><small>${SM[S.lang][CS?0:1]}</small></div></div>
+<div class="kpi"><div><small>${mn(S.mo)}</small></div><div><small>${d.tot}</small><b>${fm(i)}</b></div><div><small>${d.ex}</small><b>${fm(e)}</b></div><div class="${r<0?"neg":"pos"}"><small>${d.rm}</small><b>${fm(r)}</b></div></div>
+<nav class="folders" aria-label="${d.t}">${items}</nav>
+<div class="sfoot"><div class="lang">${["ar","fr","en"].map(l=>`<button class="${S.lang===l?"on":""}" onclick="S.lang='${l}';render()">${{ar:"العربية",fr:"Français",en:"English"}[l]}</button>`).join("")}</div><button class="out" onclick="logout()">⎋ ${L.lo}</button></div>`;
+$("#top").innerHTML=`<button class="hb" onclick="sbToggle()" aria-label="menu">☰</button><b class="tt">${d.t}</b><img src="icons/icon-192.png" alt="" width="32" height="32">`;
+$("#bnav").innerHTML=[d.tb,d.in,d.pj].map((x,j)=>`<button class="${S.tab===j?"on":""}" onclick="go(${j})"><span aria-hidden="true">${IC[j]}</span><small>${x}</small></button>`).join("");
+$("#ov").onclick=()=>sbToggle(false);document.body.classList.toggle("sbo",SBO)}
+const _ra=render;render=()=>{const B=document.body;if(!U||!READY||RECOV){B.classList.remove("app","sbo");["#side","#top","#bnav"].forEach(s=>$(s).innerHTML="");authView();return}
+B.classList.add("app");_ra();chrome()};
 if(sb){sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>{
 if(ev==="PASSWORD_RECOVERY"){RECOV=true;AM="reset";CHK=false;U=null;READY=false;LU=null;render();return}
 if(ev==="SIGNED_OUT"){U=null;READY=false;DB=null;CS=0;LP="";PEND=null;LU=null;RECOV=false;AM="in";CHK=false;resetS();render();return}
