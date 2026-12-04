@@ -433,8 +433,17 @@ en:{t:"Install the app",a:"On Android (Chrome): tap the ⋮ menu at the top righ
 function instClick(){if(DP){inst();return}showHelp()}
 function showHelp(){const x=IH[S.lang],ua=navigator.userAgent||"",wv=/FBAN|FBAV|Instagram|WhatsApp|Messenger|Snapchat|TikTok|Line\/|; wv\)/i.test(ua),io=isIOS(),an=/android/i.test(ua);
 const body=wv?`<p>${x.w}</p>`:`<p>${io?x.i:an?x.a:x.d}</p><p class="mu">${x.n}</p>`;
-$("#md").innerHTML=`<div class="mdl" onclick="if(event.target===this)closeHelp()"><div class="mdc" role="dialog" aria-modal="true"><h2 style="margin-top:0">📲 ${x.t}</h2>${body}<button class="on" style="width:100%;padding:10px" onclick="closeHelp()">${x.c}</button></div></div>`}
+$("#md").innerHTML=`<div class="mdl" onclick="if(event.target===this)closeHelp()"><div class="mdc" role="dialog" aria-modal="true"><h2 style="margin-top:0">📲 ${x.t}</h2>${body}<button style="width:100%;padding:10px;margin-bottom:8px" onclick="diag()">🔍 Diagnostic</button><button class="on" style="width:100%;padding:10px" onclick="closeHelp()">${x.c}</button></div></div>`}
 function closeHelp(){$("#md").innerHTML=""}
+const APPV="v5";
+async function runDiag(){const o=[],ok=(b,t)=>o.push((b?"✅ ":"❌ ")+t);o.push("ℹ️ Version : "+APPV);ok(location.protocol==="https:","HTTPS : "+location.protocol);
+try{const r=await navigator.serviceWorker.getRegistration();ok(!!(r&&r.active),"Service worker : "+(r?(r.active?"actif":"en attente"):"absent"));o.push("ℹ️ Cache : "+(await caches.keys()).join(", "))}catch(e){ok(false,"Service worker indisponible")}
+const l=document.querySelector("link[rel=manifest]");ok(!!l,"Lien du manifeste : "+(l?l.getAttribute("href"):"absent"));
+if(l){try{const r=await fetch(l.href,{cache:"no-store"});ok(r.ok,"Manifeste HTTP "+r.status);const m=await r.json();ok(!!(m.name||m.short_name),"Nom : "+(m.name||m.short_name||""));ok(!!m.start_url&&m.display==="standalone","start_url="+m.start_url+" · display="+m.display);const ic=m.icons||[];ok(ic.length>=2,"Icônes déclarées : "+ic.length);
+for(const i of ic.slice(0,3)){if(/^data:/.test(i.src))ok(true,"Icône "+i.sizes+" : intégrée");else{try{const q=await fetch(new URL(i.src,l.href),{cache:"no-store"});ok(q.ok,"Icône "+i.sizes+" ("+i.src+") : HTTP "+q.status)}catch(e){ok(false,"Icône "+i.src+" : inaccessible")}}}}catch(e){ok(false,"Manifeste illisible : "+e.message)}}
+o.push((DP?"✅":"ℹ️")+" Invite d’installation de Chrome reçue : "+(DP?"oui":"non (normal si l’app est déjà installée)"));o.push("ℹ️ Mode : "+(isStd()?"application installée":"navigateur"));o.push("ℹ️ "+(navigator.userAgent||"").slice(0,150));return o.join("\n")}
+async function diag(){const x=IH[S.lang];$("#md").innerHTML=`<div class="mdl" onclick="if(event.target===this)closeHelp()"><div class="mdc"><h2 style="margin-top:0">🔍 Diagnostic</h2><pre id="dg" style="white-space:pre-wrap;word-break:break-word;font-size:12px;direction:ltr;text-align:left">…</pre><button class="on" style="width:100%;padding:10px" onclick="closeHelp()">${x.c}</button></div></div>`;const t=await runDiag(),e=$("#dg");if(e)e.textContent=t}
+
 
 function syncSt(){return navigator.onLine===false?"off":(PEND||!CS)?"pend":"ok"}
 function updSync(){const e=$("#sy");if(e){const s=syncSt();e.className="sy "+s;e.textContent=v3().sy[s]}}
