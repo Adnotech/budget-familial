@@ -1,6 +1,6 @@
 // Service worker : l'application se lance même sans réseau (page + bibliothèque + polices mises en cache).
 // Les appels à Supabase ne sont jamais interceptés : la synchronisation est gérée par l'application.
-const C = "budget-v3";
+const C = "budget-v4";
 const CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon.ico"];
 self.addEventListener("install", e => e.waitUntil(
